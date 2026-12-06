@@ -10,8 +10,8 @@ El proyecto reúne las consultas SQL, operaciones de MongoDB y análisis explora
 |---|---|
 | Institución | Servicio Nacional de Aprendizaje – SENA |
 | Programa | Procesamiento de Datos para Modelos de Inteligencia Artificial |
-| Unidad de Competencia | INTEGRAR DATOS SEGÚN TÉCNICAS DE VISUALIZACIÓN Y METODOLOGÍAS DE ANÁLISIS |
-| Resultados de Aprendizaje | 
+| Unidad de Competencia Evaluada | INTEGRAR DATOS SEGÚN TÉCNICAS DE VISUALIZACIÓN Y METODOLOGÍAS DE ANÁLISIS |
+| Resultados de Aprendizaje Evaluados | <ul><li> RAP 1. PREPARAR DATOS DE SEGÚN LAS FUENTES DE INFORMACIÓN. (144 H)</li><li>RAP 2. ALISTAR DATOS PARA UNA SOLUCIÓN IA SEGÚN TÉCNICAS DE TRATAMIENTO DE DATOS Y LA NECESIDAD DEL NEGOCIO. (240 H) </li></ul> |
 | Trimestre | II |
 | Centro de formación | Centro de Materiales y Ensayos |
 | Actividad | Guía de Aprendizaje N.º 2 |
@@ -32,15 +32,29 @@ El proyecto reúne las consultas SQL, operaciones de MongoDB y análisis explora
 
 Desarrollar las actividades propuestas en la guía mediante la aplicación de consultas en bases de datos relacionales y no relacionales, así como técnicas de análisis exploratorio de datos y estadística descriptiva utilizando R.
 
+## Requisitos y ejecución
+
+### SQL
+Se requiere un gestor de bases de datos compatible con la base de datos ClassicModels.
+
+### MongoDB
+Se requiere MongoDB y una colección de películas con la estructura utilizada durante las sesiones de formación.
+
+### R
+Se requiere R y RStudio.
+
+Los scripts utilizan los conjuntos de datos integrados `airquality` y `ChickWeight`, disponibles en la instalación estándar de R.
+
 ## Contenido del repositorio
 
-```text
-article/    → Generación de la solución de la guía en LaTeX
-sql/        → Consultas SQL sobre ClassicModels.
-mongodb/    → Consultas y operaciones sobre la colección de películas.
-r/          → Scripts de análisis exploratorio de datos.
-```
+El repositorio está organizado por áreas de trabajo, separando la elaboración del documento académico, las consultas a bases de datos y los análisis exploratorios realizados en R.
 
+| Directorio | Descripción |
+|---|---|
+| `article/` | Contiene los archivos fuente en LaTeX, recursos gráficos, referencias bibliográficas y el documento PDF con el desarrollo de la guía. |
+| `sql/` | Contiene las consultas SQL desarrolladas sobre la base de datos **ClassicModels**, incluyendo operaciones de selección, filtrado, agregación, agrupamiento y consultas multitabla. |
+| `mongodb/` | Contiene las consultas y operaciones realizadas en MongoDB sobre la colección de películas, incluyendo filtros, pipelines de agregación, índices, actualizaciones y relaciones entre colecciones. |
+| `r/` | Contiene los scripts en R correspondientes a los análisis exploratorios de los conjuntos de datos `airquality` y `ChickWeight`, junto con los procedimientos estadísticos y las interpretaciones de los resultados. |
 ### 1. SQL – ClassicModels
 
 Desarrollo de las consultas solicitadas para la base de datos ClassicModels.
