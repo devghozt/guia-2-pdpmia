@@ -140,7 +140,6 @@ monthly_histograms <- lapply(
     hist(
       x,
       breaks = common_breaks,
-      freq = FALSE,
       plot = FALSE
     )
   }
@@ -180,7 +179,7 @@ plot_ozone_month <- function(month) {
   hist(
     month_data,
     breaks = common_breaks,
-    freq = FALSE,
+    probability = TRUE,
     main = paste("Distribución de Ozono -", month),
     xlab = "Concentración de Ozono",
     ylab = "Densidad",
