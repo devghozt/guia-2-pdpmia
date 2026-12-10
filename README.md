@@ -34,16 +34,35 @@ Desarrollar las actividades propuestas en la guía mediante la aplicación de co
 
 ## Requisitos y ejecución
 
+### R
+Instala R y, para trabajar desde el IDE, RStudio. Abre `r/r.Rproj` y ejecuta una vez el instalador de dependencias:
+
+```r
+source("install_dependencies.R")
+```
+
+El único paquete externo requerido actualmente por los scripts R es `here`; `airquality` y `ChickWeight` vienen con R. Luego ejecuta el análisis disponible:
+
+```r
+source("airquality/run_all.R")
+```
+
+La actividad de `ChickWeight` todavía no tiene scripts ejecutables.
+
 ### SQL
-Se requiere un gestor de bases de datos compatible con la base de datos ClassicModels.
+Se requiere el motor SQL definido por el equipo de la actividad y una instancia con la base de datos ClassicModels cargada. El repositorio actualmente contiene la documentación de la actividad, pero no incluye un volcado de la base ni scripts de consultas ejecutables.
 
 ### MongoDB
-Se requiere MongoDB y una colección de películas con la estructura utilizada durante las sesiones de formación.
+Se requiere MongoDB Server 5.0 o posterior (local o Atlas) y `mongosh` o MongoDB Compass. La versión 5.0 es necesaria para `$setWindowFields`, incluido entre los ejercicios. La colección de películas y los scripts de consultas no están incluidos actualmente; deben obtenerse del material del curso o del equipo responsable. Prueba las operaciones de actualización y eliminación en una base de desarrollo.
 
-### R
-Se requiere R y RStudio.
+### Documento LaTeX
+Instala Python 3 y una distribución LaTeX, como MiKTeX en Windows o TeX Live, con `pdfLaTeX`, `biber` y los paquetes usados por `article/main.tex`. Desde la raíz del repositorio, compila el documento completo con:
 
-Los scripts utilizan los conjuntos de datos integrados `airquality` y `ChickWeight`, disponibles en la instalación estándar de R.
+```powershell
+.\article\compilepdf.ps1
+```
+
+El script integra el informe SQL y sus capturas desde el DOCX, procesa la bibliografía y genera `article/main.pdf`. Si ya ejecutaste el análisis de `airquality`, también incorpora sus gráficos exportados. Los archivos auxiliares y el PDF generado están ignorados por Git mediante `.gitignore`.
 
 ## Contenido del repositorio
 
@@ -52,8 +71,8 @@ El repositorio está organizado por áreas de trabajo, separando la elaboración
 | Directorio | Descripción |
 |---|---|
 | `article/` | Contiene los archivos fuente en LaTeX, recursos gráficos, referencias bibliográficas y el documento PDF con el desarrollo de la guía. |
-| `sql/` | Contiene las consultas SQL desarrolladas sobre la base de datos **ClassicModels**, incluyendo operaciones de selección, filtrado, agregación, agrupamiento y consultas multitabla. |
-| `mongodb/` | Contiene las consultas y operaciones realizadas en MongoDB sobre la colección de películas, incluyendo filtros, pipelines de agregación, índices, actualizaciones y relaciones entre colecciones. |
+| `sql/` | Documenta los requerimientos SQL para **ClassicModels**; los scripts de consultas y el volcado de la base deben agregarse para poder ejecutar la actividad. |
+| `mongodb/` | Documenta los requerimientos MongoDB; se necesita agregar la colección de películas y los scripts de consultas para ejecutar la actividad. |
 | `r/` | Contiene los scripts en R correspondientes a los análisis exploratorios de los conjuntos de datos `airquality` y `ChickWeight`, junto con los procedimientos estadísticos y las interpretaciones de los resultados. |
 ### 1. SQL – ClassicModels
 

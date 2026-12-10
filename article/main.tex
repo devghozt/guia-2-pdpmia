@@ -1,0 +1,243 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+
+% Idioma y tipografía
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{mathptmx}
+
+% Formato del documento
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{pdfpages}
+\usepackage{amsmath,amssymb}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{csquotes}
+\usepackage[most]{tcolorbox}
+\usepackage[backend=biber,style=apa,language=spanish]{biblatex}
+\DeclareLanguageMapping{spanish}{spanish-apa}
+\addbibresource{bibliography.bib}
+
+% Configuración de sangría APA para el cuerpo del texto
+\usepackage{changepage} % Añade esto en el preámbulo
+
+% Crea un entorno llamado "parrafo" que aplica la sangría APA 7 (0.5 pulg)
+\newenvironment{parrafo}
+  {\begin{adjustwidth*}{0.5in}{0in}%
+   \setlength{\parindent}{0pt}% Mantiene la primera línea alineada
+  }
+  {\end{adjustwidth*}}
+
+% Hora actual para el documento
+\usepackage[useregional]{datetime2}
+\usepackage{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1\baselineskip}
+\setlist{itemsep=0.5\baselineskip}
+\setcounter{tocdepth}{3}
+\hypersetup{hidelinks}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{SQL, NoSQL, Análisis Exploratorio de Datos (EDA)}
+\fancyhead[R]{\thepage}
+\setlength{\headheight}{15pt}
+\renewcommand{\headrulewidth}{0.5pt}
+\AtBeginDocument{\shorthandoff{>}}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\setlength{\parskip}{0pt}
+\vspace*{0.6in}
+
+\textbf{Servicio Nacional de Aprendizaje}\\
+SENA\\[0.2\baselineskip]
+Proceso de Gestión de Formación Profesional Integral
+
+\vfill
+
+{\LARGE\textbf{Solución de la Guía de Aprendizaje No. 2}}\\[0.6\baselineskip]
+{\large SQL, NoSQL, Análisis Exploratorio de Datos (EDA)}
+
+\vfill
+
+\begin{minipage}{0.92\textwidth}
+\centering
+\small
+\textbf{Autores}\\
+Alzate Orjuela Kevin Nicolas, Arrieta Cotera Alejandro Jose, Gamba Herrera Brayan Camilo, González Urrea Diego Esteban\\[0.5\baselineskip]
+\textbf{Ficha:} 3533558\\[0.4\baselineskip]
+\textbf{Unidad de Competencia}\\
+Integrar datos según técnicas de visualización y metodologías de análisis\\[0.4\baselineskip]
+\textbf{Resultados de aprendizaje indicados a evaluar en la guía}\\
+RAP 3. Procesar datos de acuerdo con procedimiento técnico y metodología estadística. (144H)\\
+RAP 4. Presentar los datos utilizandoherramientas y técnicas de visualización de datos.(48H)\\ [0.4\baselineskip]
+\textbf{Resultados de aprendizaje sin evaluar en la plataforma}\\
+RAP 1. Preparar datos según las fuentes de información. (144H)\\
+RAP 2. Alistar Datos para una solución IA según técnicas de tratamiento de datos y la necesidad de negocio. (240H)\\ 
+[0.4\baselineskip]
+\textbf{Docente:} Ing. Nathalia Martinez Vargas
+\end{minipage}
+
+\vfill
+
+{\small
+Técnico Procesamiento de Datos para Modelos de Inteligencia Artificial\\
+Trimestre II\\
+Centro de Materiales y Ensayos}
+
+\vfill
+
+{\small
+Fecha Máxima de Entrega: 10 de Diciembre del 2026, 11:59 p.m.\\
+Fecha de Entrega de la Actividad: 10 de Diciembre del 2026, 08:30 p.m.\\
+Bogotá D.C.}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+\pagenumbering{arabic}  
+\section{Presentación}
+
+\begin{parrafo}
+    \textbf{¡Bienvenido a la Guía de Aprendizaje Nº 2!.} \par
+
+    El procesamiento y análisis de datos modernos requiere dominar tanto la gestión eficiente
+de la información como las herramientas matemáticas para interpretarla. En el entorno actual,
+las organizaciones generan grandes volúmenes de información con estructuras diversas, lo que hace
+indispensable saber extraer, transformar y analizar datos provenientes de distintas fuentes. \par
+
+    A través de los siguientes ejercicios aplicados, desarrollará las habilidades necesarias para
+consultar distintos motores de almacenamiento y aplicar criterios estadísticos sobre los conjuntos
+de datos obtenidos. \par
+
+    ¡Manos a la obra!
+\end{parrafo}
+
+\section{Actividades}
+
+\subsection{Reflexión inicial: caso Horizon}
+\textbf{Caso de estudio:} 
+
+En el año 1999, el Correo Británico (Post Office) emprendió el proyecto tecnológico
+civil más grande de Europa: reemplazar las viejas cajas registradoras y los libros de
+contabilidad en papel de miles de sucursales por un sistema informático centralizado
+llamado Horizon, desarrollado por la empresa Fujitsu \autocite{williams2025}. La promesa era
+sencilla: automatizar los pagos de pensiones, sellos y giros postales con solo
+presionar un botón.
+
+Para los administradores de estas oficinas locales, conocidos como subpostmasters,
+generalmente vecinos respetados en sus pueblos que atendían la oficina postal junto con
+una pequeña tienda familiar, la llegada de aquellas pantallas grises parecía el inicio de
+la modernidad. Nadie imaginaba que la máquina se convertiría en su verdugo.
+
+A los pocos meses de instalar el sistema, ocurrió lo inexplicable. Al cerrar la caja al
+final del día, la pantalla de Horizon comenzaba a mostrar números rojos. En una sucursal
+de Gales, faltaban 6.000 libras esterlinas; en una aldea de Escocia llamada Dalmellington,
+la cifra escaló repentinamente a 24.000 libras; en otro pueblo, una administradora
+embarazada vio cómo su balance marcaba un desfalco de 74.000 libras. El dinero físico
+nunca había salido de la caja fuerte, pero en los registros digitales de la base de datos
+central, el dinero simplemente había desaparecido.
+
+Cuando los administradores llamaban desesperados a la línea de soporte técnico, recibían
+siempre la misma respuesta fría, dictada por protocolo: ``Usted es el único que tiene este
+problema. El sistema Horizon es infalible''.
+
+Bajo los contratos que habían firmado, los administradores eran personalmente responsables
+de cualquier pérdida financiera en su sucursal. Atrapados entre la vergüenza pública y el
+miedo a perder sus empleos, cientos de ellos comenzaron a hipotecar sus casas, vaciar los
+ahorros de toda su vida o pedir préstamos familiares para cubrir agujeros contables que no
+existían. Cuando ya no tenían más dinero para pagar, el Correo Británico ---que en el
+Reino Unido tenía la facultad legal de actuar como su propio fiscal--- los llevó a los
+tribunales por robo, fraude y falsa contabilidad \autocite{ukparliament2024}. Durante más de
+quince años, el sistema judicial británico dio por sentado un principio peligroso: ``Si
+los datos están en una computadora, deben ser ciertos'' \autocite{marshall2020}.
+
+Lo que ni los jueces, ni los jurados, ni los propios acusados sabían era lo que ocurría
+dentro del código de Horizon. El software había sido lanzado apresuradamente y estaba
+plagado de errores de sincronización e integridad de datos. Uno de ellos, bautizado luego
+como el error de Dalmellington, ocurría cuando la pantalla se congelaba al confirmar una
+recepción de efectivo; cada vez que el operador presionaba la tecla Enter esperando
+respuesta, la base de datos registraba silenciosamente una nueva transacción en deuda,
+multiplicando el saldo fantasma. Otro fallo, el error de Callendar Square, duplicaba
+registros en la base de datos por fallos de aislamiento de transacciones \autocite{bates2019judgment}. Peor aún: los ingenieros de Fujitsu tenían acceso remoto para entrar a
+las bases de datos de las sucursales y alterar registros sin dejar rastro en los archivos
+de auditoría (\textit{audit logs}), ocultando evidencia que habría demostrado la inocencia
+de los trabajadores \autocite{bates2019judgment, williams2025}.
+
+La maquinaria judicial aplastó a más de 900 personas inocentes. Una mujer embarazada fue
+enviada a prisión frente a su hijo pequeño; ancianos que habían servido a sus comunidades
+durante décadas terminaron en la bancarrota, marcados como criminales y repudiados por sus
+propios vecinos \autocite{ukparliament2024}. La desesperación fue tan profunda que, según
+confirmaría años después la investigación oficial, al menos 13 personas se quitaron la
+vida al no soportar la deshonra de ser acusadas de ladronas por una máquina \autocite{bbcnews2025}.
+
+El punto de quiebre comenzó gracias a Alan Bates \autocite{bates2019judgment}, un
+administrador de Gales que se negó a firmar las cuentas alteradas por el software. Tras
+ser despedido en 2003, dedicó dos décadas de su vida a rastrear por todo el país a otros
+empleados que habían pasado por la misma pesadilla, demostrando que no eran casos aislados,
+sino víctimas de un mismo fallo sistémico.
+
+La batalla legal culminó en una cascada histórica entre 2024 y 2025. En enero de 2024,
+tras la emisión de una serie televisiva que conmocionó al país y expuso el sufrimiento de
+las víctimas, el Parlamento británico aprobó una ley sin precedentes para anular de forma
+masiva cientos de condenas injustas de un solo golpe \autocite{ukparliament2024}. Finalmente, en
+julio de 2025, el informe oficial de la investigación pública presidida por Sir Wyn
+Williams publicó su veredicto sobre el costo humano de la tragedia, calificando el caso
+como el mayor error judicial de la historia moderna del Reino Unido \autocite{williams2025}.
+
+\clearpage
+\subsubsection*{Preguntas y respuestas de reflexión}
+\addcontentsline{toc}{subsubsection}{Preguntas y respuestas de reflexión}
+\includepdf[pages=-,pagecommand={}]{../docs/Reflexion_inicial_caso_Horizon.pdf}
+
+\clearpage
+\subsection{Consultas SQL sobre ClassicModels}
+\input{consultas_sql.tex}
+
+\clearpage
+\subsection{Consultas NoSQL con MongoDB}
+\includepdf[pages=2-,pagecommand={}]{\detokenize{../docs/Ejercicios de mongo.pdf}}
+
+\clearpage
+\subsection{Análisis exploratorio de airquality}
+\begin{parrafo}
+El análisis del conjunto \texttt{airquality} se organiza en nueve fases: inspección de
+los datos; revisión de valores faltantes y preparación de casos; resúmenes numéricos;
+análisis univariado; detección de valores atípicos; análisis bivariado; análisis
+multivariado con correlaciones mensuales y componentes principales; análisis de
+sensibilidad; y conclusiones.
+
+En el análisis multivariado se relacionan temperatura, ozono y viento, y se aplica PCA
+a \texttt{Ozone}, \texttt{Solar.R}, \texttt{Wind} y \texttt{Temp} con variables
+estandarizadas. Las fases y los gráficos reproducibles están implementados en
+\texttt{r/airquality/}. Para generar las salidas desde RStudio, abrir
+\texttt{r/r.Rproj} y ejecutar \texttt{airquality/run\_all.R}.
+Al compilar el informe, los gráficos ya generados en
+\texttt{article/images/knowledge\_transfer\_activities/activity\_1/} se incluyen
+automáticamente.
+\end{parrafo}
+\input{airquality_figures.tex}
+
+\clearpage
+\subsection{Actividad 2: análisis de ChickWeight}
+\includepdf[pages=-,pagecommand={}]{../docs/actividad_2_ChickWeight.pdf}
+
+\clearpage
+\section{Referencias}
+\printbibliography[heading=none]
+
+\end{document}
