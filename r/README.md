@@ -50,6 +50,12 @@ Para cada fase, conserva los resultados gráficos o tabulares que solicite la gu
 
 Abre el proyecto [r.Rproj](r.Rproj) en RStudio antes de ejecutar cualquiera de los análisis. Así, `here` encontrará las carpetas y funciones del proyecto correctamente.
 
+Ejecuta una vez el instalador para comprobar e instalar el único paquete externo requerido (`here`):
+
+```r
+source("install_dependencies.R")
+```
+
 ### `airquality`
 
 El análisis sí tiene un lanzador. Desde la raíz del proyecto `r/`, ejecuta en la consola:
